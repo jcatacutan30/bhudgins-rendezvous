@@ -1,0 +1,36 @@
+apply plugin: 'java-library'
+apply plugin: 'application'
+
+repositories {
+    jcenter()
+}
+
+configurations {
+	extraLibs
+}
+
+compileJava { 
+  options.encoding = "UTF-8" 
+}
+
+dependencies {
+    compile 'mysql:mysql-connector-java:6.0.6'
+    compile 'org.apache.commons:commons-dbcp2:2.1'
+	
+	
+    extraLibs 'mysql:mysql-connector-java:6.0.6'
+}
+
+
+mainClassName = "rendezvous.Grounding"
+
+jar {
+    manifest {
+        attributes("Author": "Bobby Hudgins",
+        			"Main-Class": "rendezvous.Grounding")
+    }
+    
+    from {
+    	configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+	}
+}
